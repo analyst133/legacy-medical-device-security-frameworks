@@ -1,0 +1,32 @@
+# Pre-commit hooks for repo hygiene.
+#
+# Install locally with:
+#   pip install pre-commit
+#   pre-commit install
+#
+# These hooks run on `git commit` and keep the tree consistent with
+# .editorconfig and .gitattributes. CI does not currently enforce them —
+# they are a contributor convenience, not a gate.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: '\.md$'  # Markdown uses trailing double-space for line breaks.
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+      - id: mixed-line-ending
+        args: ['--fix=lf']  # Matches .gitattributes LF enforcement.
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: ['--fix', '--exit-non-zero-on-fix']
+        files: ^mfa-shim/prototype/.*\.py$
